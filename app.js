@@ -1,11 +1,11 @@
+
 "use strict";
 
 /*
-
-* HABIBI TRADING ROBOT
-* Stage 1: Market Data Integration
-* Educational simulation only.
-  */
+ * HABIBI TRADING ROBOT
+ * Stage 2A: EMA Integration
+ * Educational simulation only.
+ */
 
 const title = document.getElementById("page-title");
 const eventTitle = document.getElementById("event-title");
@@ -15,121 +15,156 @@ const bias = document.getElementById("bias");
 const biasNote = document.getElementById("bias-note");
 
 const views = {
-overview: "Overview",
-scanner: "Market scanner",
-agents: "AI agents",
-signals: "Signal journal",
-risk: "Risk laboratory"
+  overview: "Overview",
+  scanner: "Market scanner",
+  agents: "AI agents",
+  signals: "Signal journal",
+  risk: "Risk laboratory"
 };
 
 const modulesReady =
-typeof window.HabibiDataCore !== "undefined" &&
-typeof window.HabibiMarketData !== "undefined";
+  typeof window.HabibiDataCore !== "undefined" &&
+  typeof window.HabibiMarketData !== "undefined" &&
+  typeof window.HabibiIndicators !== "undefined";
 
 function updateEvent(tag, heading, message) {
-eventTag.textContent = tag;
-eventTitle.textContent = heading;
-eventCopy.textContent = message;
+  eventTag.textContent = tag;
+  eventTitle.textContent = heading;
+  eventCopy.textContent = message;
 }
 
 document.querySelectorAll(".nav-item").forEach(button => {
-button.addEventListener("click", () => {
-document.querySelectorAll(".nav-item").forEach(item => {
-item.classList.remove("active");
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".nav-item").forEach(item => {
+      item.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    const selectedView = views[button.dataset.view] || "Overview";
+    title.textContent = selectedView;
+
+    updateEvent(
+      "FOUNDATION",
+      selectedView + " selected",
+      "This educational interface will receive its dedicated workflow in a later stage."
+    );
+  });
 });
 
-button.classList.add("active");
+/*
+ * Generate 60 fictional historical candles.
+ * These are test values, not live market data.
+ */
 
-const selectedView = views[button.dataset.view] || "Overview";
-title.textContent = selectedView;
+const demoCandles = Array.from({ length: 60 }, (_, i) => {
+  const close = 100 + (i * 0.15) + Math.sin(i / 4) * 1.2;
+  const previousClose = i === 0
+    ? close - 0.2
+    : 100 + ((i - 1) * 0.15) + Math.sin((i - 1) / 4) * 1.2;
 
-updateEvent(
-  "FOUNDATION",
-  selectedView + " selected",
-  "This educational interface will receive its dedicated workflow in a later stage."
-);
+  const open = previousClose;
 
+  return {
+    timestamp: 1700000000000 + (i * 3600000),
+    open: open,
+    high: Math.max(open, close) + 0.8,
+    low: Math.min(open, close) - 0.8,
+    close: close,
+    volume: 1000 + (i * 25)
+  };
 });
-});
-
-const demoCandles = [
-{ timestamp: 1798502400000, open: 100, high: 105, low: 98, close: 103, volume: 1200 },
-{ timestamp: 1798506000000, open: 103, high: 108, low: 101, close: 106, volume: 1500 },
-{ timestamp: 1798509600000, open: 106, high: 109, low: 102, close: 104, volume: 1350 },
-{ timestamp: 1798513200000, open: 104, high: 107, low: 100, close: 102, volume: 1100 }
-];
 
 function runDataCheck() {
-if (!modulesReady) {
-updateEvent(
-"MODULE ERROR",
-"Market modules unavailable",
-"Check that data-engine.js and market-data.js load before app.js."
-);
-return false;
-}
+  if (!modulesReady) {
+    updateEvent(
+      "MODULE ERROR",
+      "Market modules unavailable",
+      "Check that data-engine.js, market-data.js and indicators.js load before app.js."
+    );
+    return false;
+  }
 
-try {
-const result = window.HabibiMarketData.ingestCandles({
-assetClass: "CRYPTO",
-symbol: "DEMO/USDT",
-timeframe: "1H",
-source: "FICTIONAL_SAMPLE_DATA",
-candles: demoCandles
-});
+  try {
+    const result = window.HabibiMarketData.ingestCandles({
+      assetClass: "CRYPTO",
+      symbol: "DEMO/USDT",
+      timeframe: "1H",
+      source: "FICTIONAL_SAMPLE_DATA",
+      candles: demoCandles
+    });
 
-const validation = result.validation;
+    const validation = result.validation;
 
-const passed =
-  validation.ok === true &&
-  validation.received > 0 &&
-  validation.accepted > 0;
+    const passed =
+      validation.ok === true &&
+      validation.accepted >= 50;
 
-updateEvent(
-  passed ? "VALIDATION PASSED" : "VALIDATION FAILED",
-  "Educational data check completed",
-  "Asset: " + result.assetClass +
-  " | Symbol: " + result.symbol +
-  " | Received candles: " + validation.received +
-  " | Valid candles: " + validation.accepted +
-  " | Invalid candles: " + validation.rejected +
-  " | Duplicates: " + validation.duplicates +
-  " | This is fictional sample data."
-);
+    if (!passed) {
+      updateEvent(
+        "VALIDATION FAILED",
+        "Historical data check failed",
+        "Received: " + validation.received +
+        " | Accepted: " + validation.accepted +
+        " | Rejected: " + validation.rejected
+      );
+      return false;
+    }
 
-return passed;
+    const closes = validation.candles.map(candle => candle.close);
 
-} catch (error) {
-updateEvent("ERROR", "Data processing failed", error.message);
-return false;
-}
+    const ema20 = window.HabibiIndicators.calculateEMA20(closes);
+    const ema50 = window.HabibiIndicators.calculateEMA50(closes);
+
+    if (!ema20.ok || !ema50.ok) {
+      throw new Error("Insufficient data for EMA calculations.");
+    }
+
+    updateEvent(
+      "DEMO RESULT",
+      "EMA calculations completed",
+      "Asset: " + result.symbol +
+      " | Historical candles: " + validation.accepted +
+      " | EMA 20: " + ema20.value.toFixed(4) +
+      " | EMA 50: " + ema50.value.toFixed(4) +
+      " | Data validation passed. Fictional educational data only."
+    );
+
+    return true;
+
+  } catch (error) {
+    updateEvent("ERROR", "Analysis failed", error.message);
+    return false;
+  }
 }
 
 document.getElementById("scan-button").addEventListener("click", () => {
-bias.textContent = "WAIT";
-biasNote.textContent = "Educational demonstration only";
+  bias.textContent = "WAIT";
+  biasNote.textContent = "Educational demonstration only";
 
-const passed = runDataCheck();
+  const passed = runDataCheck();
 
-if (passed) {
-updateEvent(
-"DEMO RESULT",
-"Demo analysis completed",
-"Trend Agent: mixed structure. Momentum Agent: neutral strength. Risk Agent: insufficient confirmation. Consensus Agent: WAIT. Data validation passed using fictional sample candles. This is not a live market prediction."
-);
-}
+  if (passed) {
+    updateEvent(
+      "DEMO RESULT",
+      "EMA analysis completed",
+      eventCopy.textContent +
+      " | Trend Agent: educational review pending. " +
+      "No live market prediction or trading signal."
+    );
+  }
 });
 
 if (modulesReady) {
-updateEvent(
-"READY",
-"Workspace initialized",
-"Market validation and ingestion modules loaded successfully."
-);
+  updateEvent(
+    "READY",
+    "Workspace initialized",
+    "Market validation, ingestion and EMA indicator modules loaded successfully."
+  );
 } else {
-updateEvent(
-"MODULE ERROR",
-"Module loading check failed",
-"One or more market-data modules are missing or failed to load."
-);
+  updateEvent(
+    "MODULE ERROR",
+    "Module loading check failed",
+    "One or more required JavaScript modules are missing."
+  );
 }
