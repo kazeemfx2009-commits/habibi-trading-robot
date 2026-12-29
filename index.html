@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -6,14 +7,25 @@
   <meta name="theme-color" content="#090d16">
   <meta name="description" content="HABIBI TRADING ROBOT — educational market analysis workspace">
   <title>HABIBI TRADING ROBOT</title>
+
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
   <div class="app-shell">
+
     <aside class="sidebar">
-      <div class="brand"><div class="brand-mark">H</div><div><b>HABIBI</b><small>TRADING ROBOT</small></div></div>
+      <div class="brand">
+        <div class="brand-mark">H</div>
+        <div>
+          <b>HABIBI</b>
+          <small>TRADING ROBOT</small>
+        </div>
+      </div>
+
       <div class="side-label">WORKSPACE</div>
+
       <nav>
         <button class="nav-item active" data-view="overview">◈ <span>Overview</span></button>
         <button class="nav-item" data-view="scanner">⌁ <span>Market scanner</span></button>
@@ -21,61 +33,226 @@
         <button class="nav-item" data-view="signals">⌖ <span>Signal journal</span></button>
         <button class="nav-item" data-view="risk">◉ <span>Risk laboratory</span></button>
       </nav>
-      <div class="sidebar-bottom"><span class="status-dot"></span> SIMULATION MODE <small>Live order execution disabled</small></div>
+
+      <div class="sidebar-bottom">
+        <span class="status-dot"></span>
+        SIMULATION MODE
+        <small>Live order execution disabled</small>
+      </div>
     </aside>
 
     <main class="main">
+
       <header class="topbar">
-        <div><div class="eyebrow">INTELLIGENCE TERMINAL / V1</div><h1 id="page-title">Overview</h1></div>
-        <div class="top-actions"><span class="market-pill"><i></i> DATA DEMO</span><div class="avatar">H</div></div>
+        <div>
+          <div class="eyebrow">INTELLIGENCE TERMINAL / V1</div>
+          <h1 id="page-title">Overview</h1>
+        </div>
+
+        <div class="top-actions">
+          <span class="market-pill"><i></i> DATA DEMO</span>
+          <div class="avatar">H</div>
+        </div>
       </header>
 
-      <section class="notice"><b>EDUCATIONAL SIMULATION</b><span>Demo values only. No broker connection, real funds, or live orders.</span></section>
+      <section class="notice">
+        <b>EDUCATIONAL SIMULATION</b>
+        <span>Demo values only. No broker connection, real funds, or live orders.</span>
+      </section>
 
       <section class="hero">
-        <div><div class="eyebrow gold">MULTI-AGENT MARKET INTELLIGENCE</div><h2>Read the market.<br><em>Understand the risk.</em></h2>
-          <p>One workspace for market context, independent analysis agents and simulated signal review.</p>
-          <button class="primary" id="scan-button">Run demo analysis <span>↗</span></button>
+        <div>
+          <div class="eyebrow gold">MULTI-AGENT MARKET INTELLIGENCE</div>
+
+          <h2>
+            Read the market.<br>
+            <em>Understand the risk.</em>
+          </h2>
+
+          <p>
+            One workspace for market context, independent analysis agents
+            and simulated signal review.
+          </p>
+
+          <button class="primary" id="scan-button">
+            Run demo analysis <span>↗</span>
+          </button>
         </div>
-        <div class="orb-wrap"><div class="orb"><div class="orb-core">H<span>AI</span></div></div><div class="orb-caption">HABIBI CORE <b>STANDBY</b></div></div>
+
+        <div class="orb-wrap">
+          <div class="orb">
+            <div class="orb-core">H<span>AI</span></div>
+          </div>
+
+          <div class="orb-caption">
+            HABIBI CORE <b>STANDBY</b>
+          </div>
+        </div>
       </section>
 
       <section class="metric-grid">
-        <article class="metric"><label>SIMULATED EQUITY</label><strong>$10,000.00</strong><small>Virtual starting balance</small></article>
-        <article class="metric"><label>AGENTS ONLINE</label><strong>04 <span class="green">/ 04</span></strong><small>Demo agent status</small></article>
-        <article class="metric"><label>MARKET BIAS</label><strong class="gold-text" id="bias">WAIT</strong><small id="bias-note">Awaiting analysis</small></article>
-        <article class="metric"><label>RISK PROFILE</label><strong>CONSERVATIVE</strong><small>Educational preset</small></article>
+
+        <article class="metric">
+          <label>SIMULATED EQUITY</label>
+          <strong>$10,000.00</strong>
+          <small>Virtual starting balance</small>
+        </article>
+
+        <article class="metric">
+          <label>AGENTS ONLINE</label>
+          <strong>04 <span class="green">/ 04</span></strong>
+          <small>Demo agent status</small>
+        </article>
+
+        <article class="metric">
+          <label>MARKET BIAS</label>
+          <strong class="gold-text" id="bias">WAIT</strong>
+          <small id="bias-note">Awaiting analysis</small>
+        </article>
+
+        <article class="metric">
+          <label>RISK PROFILE</label>
+          <strong>CONSERVATIVE</strong>
+          <small>Educational preset</small>
+        </article>
+
       </section>
 
       <section class="content-grid">
+
         <article class="panel chart-panel">
-          <div class="panel-head"><div><div class="eyebrow">MARKET SNAPSHOT</div><h3>Illustrative price movement</h3></div><span class="tag">SAMPLE DATA</span></div>
-          <div class="chart-legend"><span><i class="legend-line"></i> Demo price</span><span>H1 · illustrative</span></div>
-          <svg class="chart" viewBox="0 0 720 230" role="img" aria-label="Illustrative price chart, not live market data">
-            <defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d8b56a" stop-opacity=".25"/><stop offset="1" stop-color="#d8b56a" stop-opacity="0"/></linearGradient></defs>
-            <g class="grid-lines"><path d="M0 30H720M0 80H720M0 130H720M0 180H720"/></g>
-            <path class="area" d="M0 170 L45 150 90 158 135 112 180 128 225 95 270 118 315 80 360 96 405 62 450 88 495 52 540 72 585 42 630 60 675 28 720 40 L720 220 L0 220Z"/>
-            <path class="price-line" d="M0 170 L45 150 90 158 135 112 180 128 225 95 270 118 315 80 360 96 405 62 450 88 495 52 540 72 585 42 630 60 675 28 720 40"/>
+
+          <div class="panel-head">
+            <div>
+              <div class="eyebrow">MARKET SNAPSHOT</div>
+              <h3>Illustrative price movement</h3>
+            </div>
+
+            <span class="tag">SAMPLE DATA</span>
+          </div>
+
+          <div class="chart-legend">
+            <span><i class="legend-line"></i> Demo price</span>
+            <span>H1 · illustrative</span>
+          </div>
+
+          <svg class="chart"
+               viewBox="0 0 720 230"
+               role="img"
+               aria-label="Illustrative price chart, not live market data">
+
+            <defs>
+              <linearGradient id="fill" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0" stop-color="#d8b56a" stop-opacity=".25"/>
+                <stop offset="1" stop-color="#d8b56a" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+
+            <g class="grid-lines">
+              <path d="M0 30H720M0 80H720M0 130H720M0 180H720"/>
+            </g>
+
+            <path class="area"
+              d="M0 170 L45 150 90 158 135 112 180 128 225 95 270 118 315 80 360 96 405 62 450 88 495 52 540 72 585 42 630 60 675 28 720 40 L720 220 L0 220Z"/>
+
+            <path class="price-line"
+              d="M0 170 L45 150 90 158 135 112 180 128 225 95 270 118 315 80 360 96 405 62 450 88 495 52 540 72 585 42 630 60 675 28 720 40"/>
+
           </svg>
-          <div class="chart-foot"><span>PAST</span><span>TIME →</span><span>ILLUSTRATIVE ONLY</span></div>
+
+          <div class="chart-foot">
+            <span>PAST</span>
+            <span>TIME →</span>
+            <span>ILLUSTRATIVE ONLY</span>
+          </div>
+
         </article>
 
         <article class="panel agents-panel">
-          <div class="panel-head"><div><div class="eyebrow">SPECIALIST SYSTEMS</div><h3>Analysis agents</h3></div><span class="tag green-tag">READY</span></div>
-          <div class="agent-row"><div class="agent-icon">⌁</div><div><b>Trend Agent</b><small>Direction and structure</small></div><span class="agent-state">READY</span></div>
-          <div class="agent-row"><div class="agent-icon">◉</div><div><b>Momentum Agent</b><small>Strength and pace</small></div><span class="agent-state">READY</span></div>
-          <div class="agent-row"><div class="agent-icon">◇</div><div><b>Risk Agent</b><small>Exposure and invalidation</small></div><span class="agent-state">READY</span></div>
-          <div class="agent-row"><div class="agent-icon">✧</div><div><b>Consensus Agent</b><small>Compare agent conclusions</small></div><span class="agent-state">READY</span></div>
+
+          <div class="panel-head">
+            <div>
+              <div class="eyebrow">SPECIALIST SYSTEMS</div>
+              <h3>Analysis agents</h3>
+            </div>
+
+            <span class="tag green-tag">READY</span>
+          </div>
+
+          <div class="agent-row">
+            <div class="agent-icon">⌁</div>
+            <div>
+              <b>Trend Agent</b>
+              <small>Direction and structure</small>
+            </div>
+            <span class="agent-state">READY</span>
+          </div>
+
+          <div class="agent-row">
+            <div class="agent-icon">◉</div>
+            <div>
+              <b>Momentum Agent</b>
+              <small>Strength and pace</small>
+            </div>
+            <span class="agent-state">READY</span>
+          </div>
+
+          <div class="agent-row">
+            <div class="agent-icon">◇</div>
+            <div>
+              <b>Risk Agent</b>
+              <small>Exposure and invalidation</small>
+            </div>
+            <span class="agent-state">READY</span>
+          </div>
+
+          <div class="agent-row">
+            <div class="agent-icon">✧</div>
+            <div>
+              <b>Consensus Agent</b>
+              <small>Compare agent conclusions</small>
+            </div>
+            <span class="agent-state">READY</span>
+          </div>
+
         </article>
+
       </section>
 
       <section class="panel activity">
-        <div class="panel-head"><div><div class="eyebrow">LATEST SYSTEM EVENT</div><h3 id="event-title">Workspace initialized</h3></div><span class="tag" id="event-tag">STANDBY</span></div>
-        <p id="event-copy">The interface is running with sample values. Run the demo analysis to see how agent summaries are presented.</p>
+
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">LATEST SYSTEM EVENT</div>
+            <h3 id="event-title">Workspace initialized</h3>
+          </div>
+
+          <span class="tag" id="event-tag">STANDBY</span>
+        </div>
+
+        <p id="event-copy">
+          The interface is running with sample values.
+          Run the demo analysis to see how agent summaries are presented.
+        </p>
+
       </section>
-      <footer>HABIBI TRADING ROBOT <span>V1 FOUNDATION · BUILT FOR LEARNING</span></footer>
+
+      <footer>
+        HABIBI TRADING ROBOT
+        <span>V1 FOUNDATION · BUILT FOR LEARNING</span>
+      </footer>
+
     </main>
   </div>
+
+  <!-- Load the validation engine first -->
+  <script src="data-engine.js"></script>
+
+  <!-- Load the market data ingestion layer second -->
+  <script src="market-data.js"></script>
+
+  <!-- Load the dashboard application last -->
   <script src="app.js"></script>
+
 </body>
 </html>
