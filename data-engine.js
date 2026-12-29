@@ -1,128 +1,179 @@
 
+"use strict";
 
-/* HABIBI TRADING ROBOT
-   Stage 1A: Market Data Validation Core
-*/
+/*
+ * HABIBI TRADING ROBOT
+ * Stage 1: Market Data Integration
+ * Educational simulation only.
+ */
 
-(function (root) {
-  "use strict";
+const title = document.getElementById("page-title");
+const eventTitle = document.getElementById("event-title");
+const eventCopy = document.getElementById("event-copy");
+const eventTag = document.getElementById("event-tag");
+const bias = document.getElementById("bias");
+const biasNote = document.getElementById("bias-note");
 
-  function normalizeCandle(input) {
-    if (!input || typeof input !== "object") {
-      return { ok: false, reason: "Invalid candle object" };
-    }
+const views = {
+  overview: "Overview",
+  scanner: "Market scanner",
+  agents: "AI agents",
+  signals: "Signal journal",
+  risk: "Risk laboratory"
+};
 
-    const timestamp = Number(input.timestamp);
-    const open = Number(input.open);
-    const high = Number(input.high);
-    const low = Number(input.low);
-    const close = Number(input.close);
-    const volume = input.volume == null ? null : Number(input.volume);
+const modulesReady =
+  window.HabibiDataCore &&
+  window.HabibiMarketData;
 
-    if (![timestamp, open, high, low, close].every(Number.isFinite)) {
-      return { ok: false, reason: "Invalid numeric data" };
-    }
+function updateEvent(tag, heading, message) {
+  eventTag.textContent = tag;
+  eventTitle.textContent = heading;
+  eventCopy.textContent = message;
+}
 
-    if (timestamp <= 0 ||
-        [open, high, low, close].some(v => v <= 0)) {
-      return { ok: false, reason: "Invalid timestamp or price" };
-    }
-
-    if (high < low ||
-        high < Math.max(open, close) ||
-        low > Math.min(open, close)) {
-      return { ok: false, reason: "Invalid OHLC relationship" };
-    }
-
-    if (volume !== null &&
-        (!Number.isFinite(volume) || volume < 0)) {
-      return { ok: false, reason: "Invalid volume" };
-    }
-
-    return {
-      ok: true,
-      candle: {
-        timestamp: Math.trunc(timestamp),
-        open, high, low, close, volume
-      }
-    };
-  }
-
-  function validateCandles(rows) {
-    if (!Array.isArray(rows)) {
-      return { ok: false, candles: [], errors: ["Expected array"] };
-    }
-
-    const accepted = [];
-    const errors = [];
-    let rejected = 0;
-
-    rows.forEach((row, index) => {
-      const result = normalizeCandle(row);
-
-      if (result.ok) {
-        accepted.push(result.candle);
-      } else {
-        rejected++;
-        errors.push("Row " + index + ": " + result.reason);
-      }
+// Dashboard navigation
+document.querySelectorAll(".nav-item").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".nav-item").forEach(item => {
+      item.classList.remove("active");
     });
 
-    accepted.sort((a, b) => a.timestamp - b.timestamp);
+    button.classList.add("active");
 
-    const unique = [];
-    const seen = new Set();
-    let duplicates = 0;
+    const selectedView =
+      views[button.dataset.view] || "Overview";
 
-    accepted.forEach(candle => {
-      if (seen.has(candle.timestamp)) {
-        duplicates++;
-      } else {
-        seen.add(candle.timestamp);
-        unique.push(candle);
-      }
+    title.textContent = selectedView;
+
+    updateEvent(
+      "FOUNDATION",
+      selectedView + " selected",
+      "This educational section is under development."
+    );
+  });
+});
+
+// Fictional demonstration candles
+const demoCandles = [
+  {
+    timestamp: 1798502400000,
+    open: 100,
+    high: 105,
+    low: 98,
+    close: 103,
+    volume: 1200
+  },
+  {
+    timestamp: 1798506000000,
+    open: 103,
+    high: 108,
+    low: 101,
+    close: 106,
+    volume: 1500
+  },
+  {
+    timestamp: 1798509600000,
+    open: 106,
+    high: 109,
+    low: 102,
+    close: 104,
+    volume: 1350
+  },
+  {
+    timestamp: 1798513200000,
+    open: 104,
+    high: 107,
+    low: 100,
+    close: 102,
+    volume: 1100
+  }
+];
+
+// Validate educational market data
+function runDataCheck() {
+  if (!modulesReady) {
+    updateEvent(
+      "MODULE ERROR",
+      "Market modules unavailable",
+      "Check that data-engine.js and market-data.js load before app.js."
+    );
+    return;
+  }
+
+  try {
+    const result = window.HabibiMarketData.ingestCandles({
+      assetClass: "CRYPTO",
+      symbol: "DEMO/USDT",
+      timeframe: "1H",
+      source: "FICTIONAL_SAMPLE_DATA",
+      candles: demoCandles
     });
 
-    return {
-      ok: rejected === 0,
-      candles: unique,
-      received: rows.length,
-      accepted: unique.length,
-      rejected,
-      duplicates,
-      errors
-    };
+    const validation = result.validation;
+
+    // Match the actual validation engine output.
+    const received = validation.received;
+    const valid = validation.accepted;
+    const invalid = validation.rejected;
+
+    const passed =
+      validation.ok &&
+      received > 0 &&
+      valid > 0;
+
+    updateEvent(
+      passed ? "VALIDATION PASSED" : "VALIDATION FAILED",
+      "Educational data check completed",
+      "Asset: " + result.assetClass +
+      " | Symbol: " + result.symbol +
+      " | Received candles: " + received +
+      " | Valid candles: " + valid +
+      " | Invalid candles: " + invalid +
+      " | Duplicates: " + validation.duplicates +
+      " | Fictional sample data."
+    );
+
+    return passed;
+
+  } catch (error) {
+    updateEvent(
+      "ERROR",
+      "Data processing failed",
+      error.message
+    );
+
+    return false;
   }
+}
 
-  function getDataStatus(lastTimestamp, nowMs, maxAgeMs, sourceStatus) {
-    const allowed = ["LIVE", "DELAYED", "STALE", "OFFLINE"];
-    const status = String(sourceStatus || "OFFLINE").toUpperCase();
+// Demo analysis button
+document.getElementById("scan-button").addEventListener("click", () => {
+  bias.textContent = "WAIT";
+  biasNote.textContent = "Educational demonstration only";
 
-    if (!allowed.includes(status) || status === "OFFLINE") {
-      return "OFFLINE";
-    }
+  const passed = runDataCheck();
 
-    if (![lastTimestamp, nowMs, maxAgeMs].every(Number.isFinite)) {
-      return "OFFLINE";
-    }
-
-    if (nowMs - lastTimestamp > maxAgeMs) {
-      return "STALE";
-    }
-
-    return status;
+  if (passed) {
+    updateEvent(
+      "DEMO RESULT",
+      "Market data validation passed",
+      "Trend Agent: awaiting analysis. Momentum Agent: awaiting analysis. Risk Agent: awaiting analysis. Consensus Agent: WAIT. The sample candles passed structural validation. No live market prediction is being generated."
+    );
   }
+});
 
-  const HabibiDataCore = {
-    normalizeCandle,
-    validateCandles,
-    getDataStatus
-  };
-
-  if (typeof module !== "undefined" && module.exports) {
-    module.exports = HabibiDataCore;
-  } else {
-    root.HabibiDataCore = HabibiDataCore;
-  }
-
-})(typeof globalThis !== "undefined" ? globalThis : this);
+// Initial application status
+if (modulesReady) {
+  updateEvent(
+    "READY",
+    "Workspace initialized",
+    "Market validation and ingestion modules loaded successfully. Fictional demonstration data is available."
+  );
+} else {
+  updateEvent(
+    "MODULE ERROR",
+    "Module loading check failed",
+    "One or more market-data modules could not be loaded."
+  );
+}
