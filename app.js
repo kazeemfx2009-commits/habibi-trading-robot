@@ -3,7 +3,7 @@
 
 /*
  * HABIBI TRADING ROBOT
- * Stage 2C: EMA + RSI Integration
+ * Stage 2C: EMA + RSI Diagnostic
  * Historical educational simulation only.
  * No live trading or order execution.
  */
@@ -23,17 +23,28 @@ const views = {
   risk: "Risk laboratory"
 };
 
-const modulesReady =
-  typeof window.HabibiDataCore !== "undefined" &&
-  typeof window.HabibiMarketData !== "undefined" &&
-  typeof window.HabibiIndicators !== "undefined" &&
-  typeof window.HabibiRSI !== "undefined";
-
 function updateEvent(tag, heading, message) {
   eventTag.textContent = tag;
   eventTitle.textContent = heading;
   eventCopy.textContent = message;
 }
+
+function checkModules() {
+  return {
+    data: typeof window.HabibiDataCore,
+    market: typeof window.HabibiMarketData,
+    ema: typeof window.HabibiIndicators,
+    rsi: typeof window.HabibiRSI
+  };
+}
+
+const modules = checkModules();
+
+const modulesReady =
+  modules.data === "object" &&
+  modules.market === "object" &&
+  modules.ema === "object" &&
+  modules.rsi === "object";
 
 document.querySelectorAll(".nav-item").forEach(button => {
   button.addEventListener("click", () => {
@@ -43,7 +54,9 @@ document.querySelectorAll(".nav-item").forEach(button => {
 
     button.classList.add("active");
 
-    const selectedView = views[button.dataset.view] || "Overview";
+    const selectedView =
+      views[button.dataset.view] || "Overview";
+
     title.textContent = selectedView;
 
     updateEvent(
@@ -60,11 +73,13 @@ document.querySelectorAll(".nav-item").forEach(button => {
  */
 
 const demoCandles = Array.from({ length: 60 }, (_, i) => {
-  const close = 100 + (i * 0.15) + Math.sin(i / 4) * 1.2;
+  const close =
+    100 + (i * 0.15) + Math.sin(i / 4) * 1.2;
 
   const previousClose = i === 0
     ? close - 0.2
-    : 100 + ((i - 1) * 0.15) + Math.sin((i - 1) / 4) * 1.2;
+    : 100 + ((i - 1) * 0.15) +
+      Math.sin((i - 1) / 4) * 1.2;
 
   const open = previousClose;
 
@@ -80,11 +95,17 @@ const demoCandles = Array.from({ length: 60 }, (_, i) => {
 
 function runDataCheck() {
   if (!modulesReady) {
+    const current = checkModules();
+
     updateEvent(
       "MODULE ERROR",
-      "Market modules unavailable",
-      "Check that data-engine.js, market-data.js, indicators.js and rsi.js load before app.js."
+      "Required module unavailable",
+      "Data Core: " + current.data +
+      " | Market: " + current.market +
+      " | EMA: " + current.ema +
+      " | RSI: " + current.rsi
     );
+
     return false;
   }
 
@@ -111,21 +132,26 @@ function runDataCheck() {
         " | Accepted: " + validation.accepted +
         " | Rejected: " + validation.rejected
       );
+
       return false;
     }
 
-    const closes = validation.candles.map(candle => candle.close);
+    const closes = validation.candles.map(
+      candle => candle.close
+    );
 
-    // Calculate EMA indicators.
-    const ema20 = window.HabibiIndicators.calculateEMA20(closes);
-    const ema50 = window.HabibiIndicators.calculateEMA50(closes);
+    const ema20 =
+      window.HabibiIndicators.calculateEMA20(closes);
 
-    // Calculate RSI 14.
-    const rsi14 = window.HabibiRSI.calculateRSI14(closes);
+    const ema50 =
+      window.HabibiIndicators.calculateEMA50(closes);
+
+    const rsi14 =
+      window.HabibiRSI.calculateRSI14(closes);
 
     if (!ema20.ok || !ema50.ok || !rsi14.ok) {
       throw new Error(
-        "Indicator calculation failed. Check historical data length."
+        "One or more indicator calculations failed."
       );
     }
 
@@ -137,13 +163,18 @@ function runDataCheck() {
       " | EMA 20: " + ema20.value.toFixed(4) +
       " | EMA 50: " + ema50.value.toFixed(4) +
       " | RSI 14: " + rsi14.value.toFixed(2) +
-      " | Validation passed. Fictional educational data only."
+      " | Data validation passed. Fictional educational data only."
     );
 
     return true;
 
   } catch (error) {
-    updateEvent("ERROR", "Analysis failed", error.message);
+    updateEvent(
+      "ERROR",
+      "Analysis failed",
+      error.message
+    );
+
     return false;
   }
 }
@@ -152,29 +183,18 @@ document.getElementById("scan-button").addEventListener("click", () => {
   bias.textContent = "WAIT";
   biasNote.textContent = "Educational demonstration only";
 
-  const passed = runDataCheck();
-
-  if (passed) {
-    updateEvent(
-      "DEMO RESULT",
-      "Indicator analysis completed",
-      eventCopy.textContent +
-      " | EMA and RSI calculations passed. " +
-      "No live market prediction or trading signal."
-    );
-  }
+  runDataCheck();
 });
 
-if (modulesReady) {
-  updateEvent(
-    "READY",
-    "Workspace initialized",
-    "Market validation, ingestion, EMA and RSI 14 modules loaded successfully."
-  );
-} else {
-  updateEvent(
-    "MODULE ERROR",
-    "Module loading check failed",
-    "One or more required JavaScript modules are missing."
-  );
-}
+/*
+ * Initial module diagnostic.
+ */
+
+updateEvent(
+  "MODULE DIAGNOSTIC",
+  "JavaScript module check",
+  "Data Core: " + modules.data +
+  " | Market: " + modules.market +
+  " | EMA: " + modules.ema +
+  " | RSI: " + modules.rsi
+);
