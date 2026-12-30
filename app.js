@@ -3,10 +3,8 @@
 
 /*
  * HABIBI TRADING ROBOT
- * Stage 3C: Trend Analysis Integration
- *
- * Fictional historical data only.
- * Educational demonstration. No live trading or execution.
+ * Stage 3C: Validation and Trend Integration
+ * Fictional educational data only.
  */
 
 (function () {
@@ -25,21 +23,19 @@
   }
 
   function checkModules() {
-    const required = {
-      DataCore: window.HabibiDataCore,
-      MarketData: window.HabibiMarketData,
-      Indicators: window.HabibiIndicators,
-      RSI: window.HabibiRSI,
-      TrendEngine: window.HabibiTrendEngine
-    };
+    const required = [
+      "HabibiDataCore",
+      "HabibiMarketData",
+      "HabibiIndicators",
+      "HabibiRSI",
+      "HabibiTrendEngine"
+    ];
 
-    const missing = Object.keys(required).filter(
-      name => !required[name]
-    );
+    const missing = required.filter(name => !window[name]);
 
     return {
       ok: missing.length === 0,
-      missing: missing
+      missing
     };
   }
 
@@ -49,15 +45,14 @@
 
     for (let i = 0; i < 60; i++) {
       const open = price;
-      const change = 0.15 + (i * 0.008);
-      const close = open + change;
+      const close = open + 0.15 + (i * 0.008);
 
       candles.push({
         timestamp: 1700000000 + (i * 3600),
-        open: open,
+        open,
         high: close + 0.12,
         low: open - 0.10,
-        close: close,
+        close,
         volume: 1000 + (i * 10)
       });
 
@@ -74,7 +69,7 @@
       if (!modules.ok) {
         showEvent(
           "MODULE CHECK FAILED",
-          "Missing modules: " + modules.missing.join(", "),
+          "Missing: " + modules.missing.join(", "),
           "ERROR"
         );
         return;
@@ -88,36 +83,33 @@
         candles: createDemoCandles()
       });
 
-      // Validation results are nested inside ingestion.validation.
-      const validation = ingestion && ingestion.validation;
+      if (!ingestion || !ingestion.validation) {
+        showEvent(
+          "INGESTION ERROR",
+          "The market data module did not return validation results.",
+          "ERROR"
+        );
+        return;
+      }
 
-      if (!validation || !validation.ok) {
-        const reason = validation &&
-          validation.errors &&
-          validation.errors.length
-          ? validation.errors.join("; ")
-          : "The sample data did not pass validation.";
+      const validation = ingestion.validation;
 
+      if (!validation.ok) {
         showEvent(
           "DATA VALIDATION FAILED",
-          reason,
+          JSON.stringify({
+            received: validation.received,
+            accepted: validation.accepted,
+            rejected: validation.rejected,
+            duplicates: validation.duplicates,
+            errors: validation.errors
+          }),
           "ERROR"
         );
         return;
       }
 
-      // Use the validated candles returned by the validation engine.
       const candles = validation.candles;
-
-      if (!Array.isArray(candles) || candles.length < 51) {
-        showEvent(
-          "INSUFFICIENT DATA",
-          "At least 51 validated candles are required for this demo.",
-          "ERROR"
-        );
-        return;
-      }
-
       const closes = candles.map(candle => candle.close);
 
       const ema20 =
@@ -131,8 +123,8 @@
 
       if (!ema20.ok || !ema50.ok || !rsi14.ok) {
         showEvent(
-          "INDICATOR CALCULATION FAILED",
-          "One or more educational indicators could not be calculated.",
+          "INDICATOR ERROR",
+          "Unable to calculate the educational indicators.",
           "ERROR"
         );
         return;
@@ -146,8 +138,8 @@
 
       if (!trend.ok) {
         showEvent(
-          "TREND ANALYSIS FAILED",
-          trend.reason || "Trend analysis could not be completed.",
+          "TREND ERROR",
+          trend.reason,
           "ERROR"
         );
         return;
@@ -158,32 +150,26 @@
 
       showEvent(
         "TREND ANALYSIS COMPLETED",
-        "Asset: DEMO/USDT | Historical candles: " +
-          candles.length +
-          " | EMA 20: " +
-          ema20.value.toFixed(4) +
-          " | EMA 50: " +
-          ema50.value.toFixed(4) +
-          " | RSI 14: " +
-          rsi14.value.toFixed(2) +
-          " | Trend: " +
-          trend.trend +
-          " | Momentum: " +
-          trend.momentum +
-          ". Fictional educational data only.",
+        "Asset: DEMO/USDT | Candles: " +
+        candles.length +
+        " | EMA20: " + ema20.value.toFixed(4) +
+        " | EMA50: " + ema50.value.toFixed(4) +
+        " | RSI14: " + rsi14.value.toFixed(2) +
+        " | Trend: " + trend.trend +
+        " | Momentum: " + trend.momentum +
+        ". Fictional educational data only.",
         "SIMULATION"
       );
 
     } catch (error) {
       showEvent(
         "SYSTEM ERROR",
-        error.message || "An unexpected error occurred.",
+        error.message || "Unexpected error.",
         "ERROR"
       );
     }
   }
 
-  // Navigation
   document.querySelectorAll("[data-view]").forEach(button => {
     button.addEventListener("click", () => {
       const view = button.getAttribute("data-view");
@@ -201,25 +187,17 @@
     });
   });
 
-  // Analysis button
   if (scanButton) {
     scanButton.addEventListener("click", runAnalysis);
   }
 
-  // Initial module check
   const modules = checkModules();
 
-  if (modules.ok) {
-    showEvent(
-      "SYSTEM READY",
-      "All five educational analysis modules loaded successfully.",
-      "READY"
-    );
-  } else {
-    showEvent(
-      "SYSTEM CHECK",
-      "Waiting for modules: " + modules.missing.join(", "),
-      "CHECK"
-    );
-  }
+  showEvent(
+    modules.ok ? "SYSTEM READY" : "SYSTEM CHECK",
+    modules.ok
+      ? "All five educational modules loaded."
+      : "Waiting for: " + modules.missing.join(", "),
+    modules.ok ? "READY" : "CHECK"
+  );
 })();
