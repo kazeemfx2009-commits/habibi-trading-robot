@@ -81,6 +81,11 @@
       cursor: pointer;
     }
 
+    .auth-button:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
     .google-button {
       background: #202a39;
       color: white;
@@ -139,6 +144,7 @@
       <div class="auth-muted">TRADING ROBOT</div>
 
       <h1 id="auth-heading">Create your account</h1>
+
       <p class="auth-muted" id="auth-description">
         Register to access your educational market-analysis workspace.
       </p>
@@ -147,28 +153,44 @@
 
         <div id="name-field">
           <label for="full-name">Full name</label>
-          <input id="full-name" type="text"
-            placeholder="Enter your name" autocomplete="name">
+          <input
+            id="full-name"
+            type="text"
+            placeholder="Enter your name"
+            autocomplete="name"
+          >
         </div>
 
         <label for="email">Email address</label>
-        <input id="email" type="email"
+        <input
+          id="email"
+          type="email"
           placeholder="Enter your email"
-          autocomplete="email" required>
+          autocomplete="email"
+          required
+        >
 
         <label for="password">Password</label>
-        <input id="password" type="password"
+        <input
+          id="password"
+          type="password"
           placeholder="Enter password"
           autocomplete="current-password"
-          minlength="6" required>
+          minlength="6"
+          required
+        >
 
         <button class="auth-button" id="auth-submit" type="submit">
           Create account
         </button>
+
       </form>
 
-      <button class="auth-button google-button"
-        id="google-button" type="button">
+      <button
+        class="auth-button google-button"
+        id="google-button"
+        type="button"
+      >
         Continue with Google
       </button>
 
@@ -193,10 +215,11 @@
   </section>
 
 
-  <!-- EXISTING DASHBOARD -->
+  <!-- DASHBOARD -->
   <div class="app-shell" id="dashboard" hidden>
 
     <aside class="sidebar">
+
       <div class="brand">
         <div class="brand-mark">H</div>
         <div>
@@ -208,11 +231,25 @@
       <div class="side-label">WORKSPACE</div>
 
       <nav>
-        <button class="nav-item active" data-view="overview">◈ <span>Overview</span></button>
-        <button class="nav-item" data-view="scanner">⌁ <span>Market scanner</span></button>
-        <button class="nav-item" data-view="agents">✧ <span>AI agents</span></button>
-        <button class="nav-item" data-view="signals">⌖ <span>Signal journal</span></button>
-        <button class="nav-item" data-view="risk">◉ <span>Risk laboratory</span></button>
+        <button class="nav-item active" data-view="overview">
+          ◈ <span>Overview</span>
+        </button>
+
+        <button class="nav-item" data-view="scanner">
+          ⌁ <span>Market scanner</span>
+        </button>
+
+        <button class="nav-item" data-view="agents">
+          ✧ <span>AI agents</span>
+        </button>
+
+        <button class="nav-item" data-view="signals">
+          ⌖ <span>Signal journal</span>
+        </button>
+
+        <button class="nav-item" data-view="risk">
+          ◉ <span>Risk laboratory</span>
+        </button>
       </nav>
 
       <div class="sidebar-bottom">
@@ -220,11 +257,13 @@
         SIMULATION MODE
         <small>Live order execution disabled</small>
       </div>
+
     </aside>
 
     <main class="main">
 
       <header class="topbar">
+
         <div>
           <div class="eyebrow">INTELLIGENCE TERMINAL / V1</div>
           <h1 id="page-title">Overview</h1>
@@ -233,21 +272,28 @@
         <div class="top-actions">
           <span class="market-pill"><i></i> DATA DEMO</span>
           <div class="avatar">H</div>
+
           <div class="account-bar">
             <span id="account-email"></span>
             <button id="logout-button" type="button">Logout</button>
           </div>
         </div>
+
       </header>
 
       <section class="notice">
         <b>EDUCATIONAL SIMULATION</b>
-        <span>Demo values only. No broker connection, real funds, or live orders.</span>
+        <span>
+          Demo values only. No broker connection, real funds, or live orders.
+        </span>
       </section>
 
       <section class="hero">
+
         <div>
-          <div class="eyebrow gold">MULTI-AGENT MARKET INTELLIGENCE</div>
+          <div class="eyebrow gold">
+            MULTI-AGENT MARKET INTELLIGENCE
+          </div>
 
           <h2>
             Read the market.<br>
@@ -268,10 +314,12 @@
           <div class="orb">
             <div class="orb-core">H<span>AI</span></div>
           </div>
+
           <div class="orb-caption">
             HABIBI CORE <b>STANDBY</b>
           </div>
         </div>
+
       </section>
 
       <section class="metric-grid">
@@ -311,6 +359,7 @@
               <div class="eyebrow">MARKET SNAPSHOT</div>
               <h3>Illustrative price movement</h3>
             </div>
+
             <span class="tag">SAMPLE DATA</span>
           </div>
 
@@ -319,13 +368,31 @@
             <span>H1 · illustrative</span>
           </div>
 
-          <svg class="chart" viewBox="0 0 720 230"
-            role="img" aria-label="Illustrative price chart">
+          <svg
+            class="chart"
+            viewBox="0 0 720 230"
+            role="img"
+            aria-label="Illustrative price chart"
+          >
 
             <defs>
-              <linearGradient id="fill" x1="0" x2="0" y1="0" y2="1">
-                <stop offset="0" stop-color="#d8b56a" stop-opacity=".25"/>
-                <stop offset="1" stop-color="#d8b56a" stop-opacity="0"/>
+              <linearGradient
+                id="fill"
+                x1="0"
+                x2="0"
+                y1="0"
+                y2="1"
+              >
+                <stop
+                  offset="0"
+                  stop-color="#d8b56a"
+                  stop-opacity=".25"
+                />
+                <stop
+                  offset="1"
+                  stop-color="#d8b56a"
+                  stop-opacity="0"
+                />
               </linearGradient>
             </defs>
 
@@ -333,11 +400,16 @@
               <path d="M0 30H720M0 80H720M0 130H720M0 180H720"/>
             </g>
 
-            <path class="area"
-              d="M0 170 L45 150 90 158 135 112 180 128 225 95 270 118 315 80 360 96 405 62 450 88 495 52 540 72 585 42 630 60 675 28 720 40 L720 220 L0 220Z"/>
+            <path
+              class="area"
+              d="M0 170 L45 150 90 158 135 112 180 128 225 95 270 118 315 80 360 96 405 62 450 88 495 52 540 72 585 42 630 60 675 28 720 40 L720 220 L0 220Z"
+            />
 
-            <path class="price-line"
-              d="M0 170 L45 150 90 158 135 112 180 128 225 95 270 118 315 80 360 96 405 62 450 88 495 52 540 72 585 42 630 60 675 28 720 40"/>
+            <path
+              class="price-line"
+              d="M0 170 L45 150 90 158 135 112 180 128 225 95 270 118 315 80 360 96 405 62 450 88 495 52 540 72 585 42 630 60 675 28 720 40"
+            />
+
           </svg>
 
           <div class="chart-foot">
@@ -355,42 +427,58 @@
               <div class="eyebrow">SPECIALIST SYSTEMS</div>
               <h3>Analysis agents</h3>
             </div>
+
             <span class="tag green-tag">READY</span>
           </div>
 
           <div class="agent-row">
             <div class="agent-icon">⌁</div>
-            <div><b>Trend Agent</b><small>Direction and structure</small></div>
+            <div>
+              <b>Trend Agent</b>
+              <small>Direction and structure</small>
+            </div>
             <span class="agent-state">READY</span>
           </div>
 
           <div class="agent-row">
             <div class="agent-icon">◉</div>
-            <div><b>Momentum Agent</b><small>Strength and pace</small></div>
+            <div>
+              <b>Momentum Agent</b>
+              <small>Strength and pace</small>
+            </div>
             <span class="agent-state">READY</span>
           </div>
 
           <div class="agent-row">
             <div class="agent-icon">◇</div>
-            <div><b>Risk Agent</b><small>Exposure and invalidation</small></div>
+            <div>
+              <b>Risk Agent</b>
+              <small>Exposure and invalidation</small>
+            </div>
             <span class="agent-state">READY</span>
           </div>
 
           <div class="agent-row">
             <div class="agent-icon">✧</div>
-            <div><b>Consensus Agent</b><small>Compare agent conclusions</small></div>
+            <div>
+              <b>Consensus Agent</b>
+              <small>Compare agent conclusions</small>
+            </div>
             <span class="agent-state">READY</span>
           </div>
 
         </article>
+
       </section>
 
       <section class="panel activity">
+
         <div class="panel-head">
           <div>
             <div class="eyebrow">LATEST SYSTEM EVENT</div>
             <h3 id="event-title">Workspace initialized</h3>
           </div>
+
           <span class="tag" id="event-tag">STANDBY</span>
         </div>
 
@@ -398,6 +486,7 @@
           The interface is running with sample values.
           Run the demo analysis to see how agent summaries are presented.
         </p>
+
       </section>
 
       <footer>
@@ -409,7 +498,7 @@
   </div>
 
 
-  <!-- Existing analysis engines -->
+  <!-- EXISTING ANALYSIS ENGINES -->
   <script src="data-engine.js"></script>
   <script src="market-data.js"></script>
   <script src="indicators.js"></script>
@@ -418,13 +507,14 @@
   <script src="app.js"></script>
 
 
-  <!-- Firebase Authentication -->
+  <!-- FIREBASE SDK -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 
   <script>
     "use strict";
 
+    // FIREBASE CONFIGURATION
     const firebaseConfig = {
       apiKey: "AIzaSyAQiJrhMTG87Z7jd-zVJJXM0cGun-CAi3A",
       authDomain: "habibi-trading-robot.firebaseapp.com",
@@ -435,20 +525,30 @@
       measurementId: "G-P90YMF7613"
     };
 
-    firebase.initializeApp(firebaseConfig);
+    if (!firebase.apps.length) {
+      firebase.initializeApp(firebaseConfig);
+    }
+
     const auth = firebase.auth();
 
     const authScreen = document.getElementById("auth-screen");
     const dashboard = document.getElementById("dashboard");
+
     const heading = document.getElementById("auth-heading");
     const description = document.getElementById("auth-description");
+
     const form = document.getElementById("auth-form");
     const nameField = document.getElementById("name-field");
+
     const emailInput = document.getElementById("email");
     const passwordInput = document.getElementById("password");
+
     const message = document.getElementById("auth-message");
     const submitButton = document.getElementById("auth-submit");
     const switchButton = document.getElementById("switch-mode");
+
+    const googleButton = document.getElementById("google-button");
+    const logoutButton = document.getElementById("logout-button");
 
     let mode = "register";
 
@@ -458,20 +558,24 @@
 
     function setMode(nextMode) {
       mode = nextMode;
+
       const registering = mode === "register";
 
       heading.textContent = registering
-        ? "Create your account" : "Welcome back";
+        ? "Create your account"
+        : "Welcome back";
 
       description.textContent = registering
         ? "Register to access your educational workspace."
         : "Log in to your HABIBI account.";
 
       nameField.hidden = !registering;
+
       document.getElementById("full-name").required = registering;
 
       submitButton.textContent = registering
-        ? "Create account" : "Login";
+        ? "Create account"
+        : "Login";
 
       switchButton.textContent = registering
         ? "Already registered? Login"
@@ -480,27 +584,33 @@
       showMessage("");
     }
 
-    switchButton.addEventListener("click", () => {
+    // SWITCH BETWEEN REGISTER AND LOGIN
+    switchButton.addEventListener("click", function () {
       setMode(mode === "register" ? "login" : "register");
     });
 
-    form.addEventListener("submit", async (event) => {
+
+    // EMAIL AND PASSWORD AUTHENTICATION
+    form.addEventListener("submit", async function (event) {
       event.preventDefault();
 
       const email = emailInput.value.trim();
       const password = passwordInput.value;
-      const fullName = document.getElementById("full-name").value.trim();
+
+      const fullName =
+        document.getElementById("full-name").value.trim();
 
       submitButton.disabled = true;
       showMessage("Please wait...");
 
       try {
-        let result;
-
         if (mode === "register") {
-          result = await auth.createUserWithEmailAndPassword(
-            email, password
-          );
+
+          const result =
+            await auth.createUserWithEmailAndPassword(
+              email,
+              password
+            );
 
           if (fullName) {
             await result.user.updateProfile({
@@ -509,40 +619,91 @@
           }
 
           await result.user.sendEmailVerification();
-          showMessage("Account created. Please verify your email.");
-        } else {
-          result = await auth.signInWithEmailAndPassword(
-            email, password
+
+          showMessage(
+            "Account created. Please verify your email."
           );
+
+        } else {
+
+          await auth.signInWithEmailAndPassword(
+            email,
+            password
+          );
+
+          showMessage("Login successful.");
+
         }
 
       } catch (error) {
-        showMessage(error.message);
+
+        console.error("Email authentication error:", error);
+
+        showMessage(
+          error.code + ": " + error.message
+        );
+
       } finally {
+
         submitButton.disabled = false;
+
       }
     });
 
-    document.getElementById("google-button")
-      .addEventListener("click", async () => {
-        try {
-          showMessage("Opening Google sign-in...");
 
-          const provider = new firebase.auth.GoogleAuthProvider();
+    // GOOGLE POPUP SIGN-IN
+    googleButton.addEventListener("click", async function () {
 
-          await auth.signInWithRedirect(provider);
+      googleButton.disabled = true;
+      showMessage("Connecting to Google...");
 
-        } catch (error) {
-          showMessage(error.message);
-        }
-      });
+      try {
 
-    auth.getRedirectResult().catch(error => {
-      showMessage(error.message);
+        const provider =
+          new firebase.auth.GoogleAuthProvider();
+
+        provider.setCustomParameters({
+          prompt: "select_account"
+        });
+
+        const result =
+          await auth.signInWithPopup(provider);
+
+        showMessage("Google sign-in successful.");
+
+        console.log(
+          "Google sign-in successful:",
+          result.user.email
+        );
+
+      } catch (error) {
+
+        console.error(
+          "Google sign-in error:",
+          error.code,
+          error.message
+        );
+
+        showMessage(
+          "Google sign-in failed: " +
+          error.code +
+          " — " +
+          error.message
+        );
+
+      } finally {
+
+        googleButton.disabled = false;
+
+      }
+
     });
 
+
+    // FORGOT PASSWORD
     document.getElementById("forgot-password")
-      .addEventListener("click", async () => {
+      .addEventListener("click", async function () {
+
         const email = emailInput.value.trim();
 
         if (!email) {
@@ -551,33 +712,68 @@
         }
 
         try {
+
           await auth.sendPasswordResetEmail(email);
-          showMessage("Password reset email sent. Check your inbox.");
+
+          showMessage(
+            "Password reset email sent. Check your inbox."
+          );
+
         } catch (error) {
-          showMessage(error.message);
+
+          showMessage(
+            error.code + ": " + error.message
+          );
+
         }
+
       });
 
-    auth.onAuthStateChanged(user => {
+
+    // LOGOUT
+    logoutButton.addEventListener("click", async function () {
+
+      logoutButton.disabled = true;
+
+      try {
+
+        await auth.signOut();
+
+        showMessage("You have logged out.");
+
+      } catch (error) {
+
+        console.error("Logout error:", error);
+
+      } finally {
+
+        logoutButton.disabled = false;
+
+      }
+
+    });
+
+
+    // AUTHENTICATION STATE
+    auth.onAuthStateChanged(function (user) {
+
       if (user) {
+
         authScreen.hidden = true;
         dashboard.hidden = false;
 
         document.getElementById("account-email").textContent =
           user.email || "Authenticated user";
 
-        document.getElementById("logout-button")
-          .addEventListener("click", logoutOnce, { once: true });
-
       } else {
+
         dashboard.hidden = true;
         authScreen.hidden = false;
+
       }
+
     });
 
-    async function logoutOnce() {
-      await auth.signOut();
-    }
   </script>
 
 </body>
