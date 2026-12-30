@@ -5,15 +5,196 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#090d16">
-  <meta name="description" content="HABIBI TRADING ROBOT — educational market analysis workspace">
+  <meta name="description" content="HABIBI TRADING ROBOT">
   <title>HABIBI TRADING ROBOT</title>
 
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="styles.css">
+
+  <style>
+    [hidden] { display: none !important; }
+
+    .auth-screen {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 22px;
+      background: #090d16;
+      color: #f5f5f5;
+      font-family: Arial, sans-serif;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 420px;
+      padding: 30px;
+      border: 1px solid #34313a;
+      border-radius: 16px;
+      background: #111722;
+    }
+
+    .auth-logo {
+      color: #d8b56a;
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .auth-card h1 {
+      margin: 24px 0 8px;
+      font-size: 26px;
+    }
+
+    .auth-muted {
+      color: #9ba5b5;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .auth-card label {
+      display: block;
+      margin: 17px 0 7px;
+      color: #cbd1dc;
+      font-size: 13px;
+    }
+
+    .auth-card input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 14px;
+      color: white;
+      background: #090f19;
+      border: 1px solid #303b4c;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    .auth-button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 17px;
+      border: 0;
+      border-radius: 8px;
+      background: #d8b56a;
+      color: #111722;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .google-button {
+      background: #202a39;
+      color: white;
+      border: 1px solid #455064;
+    }
+
+    .auth-links {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .auth-links button {
+      background: none;
+      border: 0;
+      color: #d8b56a;
+      cursor: pointer;
+      padding: 5px 0;
+    }
+
+    #auth-message {
+      margin-top: 15px;
+      font-size: 13px;
+      color: #e9c879;
+      overflow-wrap: anywhere;
+    }
+
+    .account-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+    }
+
+    .account-bar button {
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid #d8b56a;
+      background: transparent;
+      color: #d8b56a;
+      cursor: pointer;
+    }
+  </style>
 </head>
 
 <body>
-  <div class="app-shell">
+
+  <!-- AUTHENTICATION SCREEN -->
+  <section class="auth-screen" id="auth-screen">
+    <div class="auth-card">
+
+      <div class="auth-logo">HABIBI</div>
+      <div class="auth-muted">TRADING ROBOT</div>
+
+      <h1 id="auth-heading">Create your account</h1>
+      <p class="auth-muted" id="auth-description">
+        Register to access your educational market-analysis workspace.
+      </p>
+
+      <form id="auth-form">
+
+        <div id="name-field">
+          <label for="full-name">Full name</label>
+          <input id="full-name" type="text"
+            placeholder="Enter your name" autocomplete="name">
+        </div>
+
+        <label for="email">Email address</label>
+        <input id="email" type="email"
+          placeholder="Enter your email"
+          autocomplete="email" required>
+
+        <label for="password">Password</label>
+        <input id="password" type="password"
+          placeholder="Enter password"
+          autocomplete="current-password"
+          minlength="6" required>
+
+        <button class="auth-button" id="auth-submit" type="submit">
+          Create account
+        </button>
+      </form>
+
+      <button class="auth-button google-button"
+        id="google-button" type="button">
+        Continue with Google
+      </button>
+
+      <div class="auth-links">
+        <button id="switch-mode" type="button">
+          Already registered? Login
+        </button>
+
+        <button id="forgot-password" type="button">
+          Forgot password?
+        </button>
+      </div>
+
+      <p id="auth-message" role="status"></p>
+
+      <p class="auth-muted">
+        Educational simulation platform. No live broker connection
+        or real-money order execution.
+      </p>
+
+    </div>
+  </section>
+
+
+  <!-- EXISTING DASHBOARD -->
+  <div class="app-shell" id="dashboard" hidden>
 
     <aside class="sidebar">
       <div class="brand">
@@ -52,6 +233,10 @@
         <div class="top-actions">
           <span class="market-pill"><i></i> DATA DEMO</span>
           <div class="avatar">H</div>
+          <div class="account-bar">
+            <span id="account-email"></span>
+            <button id="logout-button" type="button">Logout</button>
+          </div>
         </div>
       </header>
 
@@ -83,7 +268,6 @@
           <div class="orb">
             <div class="orb-core">H<span>AI</span></div>
           </div>
-
           <div class="orb-caption">
             HABIBI CORE <b>STANDBY</b>
           </div>
@@ -127,7 +311,6 @@
               <div class="eyebrow">MARKET SNAPSHOT</div>
               <h3>Illustrative price movement</h3>
             </div>
-
             <span class="tag">SAMPLE DATA</span>
           </div>
 
@@ -136,10 +319,8 @@
             <span>H1 · illustrative</span>
           </div>
 
-          <svg class="chart"
-               viewBox="0 0 720 230"
-               role="img"
-               aria-label="Illustrative price chart, not live market data">
+          <svg class="chart" viewBox="0 0 720 230"
+            role="img" aria-label="Illustrative price chart">
 
             <defs>
               <linearGradient id="fill" x1="0" x2="0" y1="0" y2="1">
@@ -157,7 +338,6 @@
 
             <path class="price-line"
               d="M0 170 L45 150 90 158 135 112 180 128 225 95 270 118 315 80 360 96 405 62 450 88 495 52 540 72 585 42 630 60 675 28 720 40"/>
-
           </svg>
 
           <div class="chart-foot">
@@ -175,58 +355,42 @@
               <div class="eyebrow">SPECIALIST SYSTEMS</div>
               <h3>Analysis agents</h3>
             </div>
-
             <span class="tag green-tag">READY</span>
           </div>
 
           <div class="agent-row">
             <div class="agent-icon">⌁</div>
-            <div>
-              <b>Trend Agent</b>
-              <small>Direction and structure</small>
-            </div>
+            <div><b>Trend Agent</b><small>Direction and structure</small></div>
             <span class="agent-state">READY</span>
           </div>
 
           <div class="agent-row">
             <div class="agent-icon">◉</div>
-            <div>
-              <b>Momentum Agent</b>
-              <small>Strength and pace</small>
-            </div>
+            <div><b>Momentum Agent</b><small>Strength and pace</small></div>
             <span class="agent-state">READY</span>
           </div>
 
           <div class="agent-row">
             <div class="agent-icon">◇</div>
-            <div>
-              <b>Risk Agent</b>
-              <small>Exposure and invalidation</small>
-            </div>
+            <div><b>Risk Agent</b><small>Exposure and invalidation</small></div>
             <span class="agent-state">READY</span>
           </div>
 
           <div class="agent-row">
             <div class="agent-icon">✧</div>
-            <div>
-              <b>Consensus Agent</b>
-              <small>Compare agent conclusions</small>
-            </div>
+            <div><b>Consensus Agent</b><small>Compare agent conclusions</small></div>
             <span class="agent-state">READY</span>
           </div>
 
         </article>
-
       </section>
 
       <section class="panel activity">
-
         <div class="panel-head">
           <div>
             <div class="eyebrow">LATEST SYSTEM EVENT</div>
             <h3 id="event-title">Workspace initialized</h3>
           </div>
-
           <span class="tag" id="event-tag">STANDBY</span>
         </div>
 
@@ -234,7 +398,6 @@
           The interface is running with sample values.
           Run the demo analysis to see how agent summaries are presented.
         </p>
-
       </section>
 
       <footer>
@@ -245,21 +408,177 @@
     </main>
   </div>
 
-  <!-- Load the validation engine first -->
+
+  <!-- Existing analysis engines -->
   <script src="data-engine.js"></script>
-
-  <!-- Load the market data ingestion layer second -->
   <script src="market-data.js"></script>
-
-<!-- Load the technical indicators engine -->
   <script src="indicators.js"></script>
-
-<script src="trend-engine.js"></script>
-
-<script src="rsi.js"></script>
-
-  <!-- Load the dashboard application last -->
+  <script src="trend-engine.js"></script>
+  <script src="rsi.js"></script>
   <script src="app.js"></script>
+
+
+  <!-- Firebase Authentication -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+
+  <script>
+    "use strict";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAQiJrhMTG87Z7jd-zVJJXM0cGun-CAi3A",
+      authDomain: "habibi-trading-robot.firebaseapp.com",
+      projectId: "habibi-trading-robot",
+      storageBucket: "habibi-trading-robot.firebasestorage.app",
+      messagingSenderId: "317931860651",
+      appId: "1:317931860651:web:057fcf2ee1820c92f73dee",
+      measurementId: "G-P90YMF7613"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+
+    const authScreen = document.getElementById("auth-screen");
+    const dashboard = document.getElementById("dashboard");
+    const heading = document.getElementById("auth-heading");
+    const description = document.getElementById("auth-description");
+    const form = document.getElementById("auth-form");
+    const nameField = document.getElementById("name-field");
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+    const message = document.getElementById("auth-message");
+    const submitButton = document.getElementById("auth-submit");
+    const switchButton = document.getElementById("switch-mode");
+
+    let mode = "register";
+
+    function showMessage(text) {
+      message.textContent = text;
+    }
+
+    function setMode(nextMode) {
+      mode = nextMode;
+      const registering = mode === "register";
+
+      heading.textContent = registering
+        ? "Create your account" : "Welcome back";
+
+      description.textContent = registering
+        ? "Register to access your educational workspace."
+        : "Log in to your HABIBI account.";
+
+      nameField.hidden = !registering;
+      document.getElementById("full-name").required = registering;
+
+      submitButton.textContent = registering
+        ? "Create account" : "Login";
+
+      switchButton.textContent = registering
+        ? "Already registered? Login"
+        : "New here? Create account";
+
+      showMessage("");
+    }
+
+    switchButton.addEventListener("click", () => {
+      setMode(mode === "register" ? "login" : "register");
+    });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+      const fullName = document.getElementById("full-name").value.trim();
+
+      submitButton.disabled = true;
+      showMessage("Please wait...");
+
+      try {
+        let result;
+
+        if (mode === "register") {
+          result = await auth.createUserWithEmailAndPassword(
+            email, password
+          );
+
+          if (fullName) {
+            await result.user.updateProfile({
+              displayName: fullName
+            });
+          }
+
+          await result.user.sendEmailVerification();
+          showMessage("Account created. Please verify your email.");
+        } else {
+          result = await auth.signInWithEmailAndPassword(
+            email, password
+          );
+        }
+
+      } catch (error) {
+        showMessage(error.message);
+      } finally {
+        submitButton.disabled = false;
+      }
+    });
+
+    document.getElementById("google-button")
+      .addEventListener("click", async () => {
+        try {
+          showMessage("Opening Google sign-in...");
+
+          const provider = new firebase.auth.GoogleAuthProvider();
+
+          await auth.signInWithRedirect(provider);
+
+        } catch (error) {
+          showMessage(error.message);
+        }
+      });
+
+    auth.getRedirectResult().catch(error => {
+      showMessage(error.message);
+    });
+
+    document.getElementById("forgot-password")
+      .addEventListener("click", async () => {
+        const email = emailInput.value.trim();
+
+        if (!email) {
+          showMessage("Enter your email address first.");
+          return;
+        }
+
+        try {
+          await auth.sendPasswordResetEmail(email);
+          showMessage("Password reset email sent. Check your inbox.");
+        } catch (error) {
+          showMessage(error.message);
+        }
+      });
+
+    auth.onAuthStateChanged(user => {
+      if (user) {
+        authScreen.hidden = true;
+        dashboard.hidden = false;
+
+        document.getElementById("account-email").textContent =
+          user.email || "Authenticated user";
+
+        document.getElementById("logout-button")
+          .addEventListener("click", logoutOnce, { once: true });
+
+      } else {
+        dashboard.hidden = true;
+        authScreen.hidden = false;
+      }
+    });
+
+    async function logoutOnce() {
+      await auth.signOut();
+    }
+  </script>
 
 </body>
 </html>
